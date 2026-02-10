@@ -11,33 +11,41 @@ from ast import literal_eval
 # prod
 CLIENT_ID = ""
 SECRET_KEY = ""
-region = "US"# US or EU
+region = "US"  # US or EU
 
-CLOUD_INFRA_HOST = "https://cloudinfra-gw-us.portal.checkpoint.com" if region == 'US' else "https://cloudinfra-gw.portal.checkpoint.com"
-APP_PATH = "/app/i2"
+CLOUD_INFRA_HOST = (
+    "https://cloudinfra-gw-us.portal.checkpoint.com"
+    if region == "US"
+    else "https://cloudinfra-gw.portal.checkpoint.com"
+)
+APP_PATH = "/app/waf"
 
 AUTH_PATH = "/auth/external"
 
 
-
 REQUESTS_NUMBER_OF_RETRIES = 0
 REQUESTS_STATUS_CODES_RETRY = [429, 500, 502, 503, 504, 400, 401, 403, 404]
-REQUESTS_METHODS_LIST_RETRY = ['POST', 'DELETE', 'GET', 'PUT', 'OPTIONS', 'HEAD', 'TRACE']
+REQUESTS_METHODS_LIST_RETRY = [
+    "POST",
+    "DELETE",
+    "GET",
+    "PUT",
+    "OPTIONS",
+    "HEAD",
+    "TRACE",
+]
 REQUESTS_EXP_SLEEP_RETRY = 2
 SCHEDULER_WAIT_BEFORE_FIRST_RUN_SECONDS = 10
 
 # content type
 CONTENT_TYPE = "application/json"
 
-auth_request_body = {
-    "clientId": CLIENT_ID,
-    "accessKey": SECRET_KEY
-}
+auth_request_body = {"clientId": CLIENT_ID, "accessKey": SECRET_KEY}
 
 all_requests_headers = {
     "user-agent": "Infinity Next Sanity Script",
     "Content-Type": CONTENT_TYPE,
-    "Authorization": ""
+    "Authorization": "",
 }
 
 GRAPHQL_CLIENT_ENDPOINT = "{}{}/graphql".format(CLOUD_INFRA_HOST, APP_PATH)
@@ -263,15 +271,15 @@ GET_BEHAVIORS_QUERY = """query getBehaviors($matchSearch: String, $includePrivat
 
 # ----------PRACTICES mutations----------
 
-CREATE_WEB_APPLICATION_PRACTICE_MUTATION = """mutation newWebApplicationPractice($ownerId: ID, $modes: [PracticeModeInput], $practiceInput: WebApplicationPracticeInput){
-                            newWebApplicationPractice(ownerId: $ownerId, modes: $modes, practiceInput: $practiceInput){
+CREATE_WEB_APPLICATION_PRACTICE_MUTATION = """mutation newWebApplicationPractice($ownerId: ID, $mainMode: PracticeMode, $subPracticeModes: [PracticeModeInput], $practiceInput: WebApplicationPracticeInput){
+                            newWebApplicationPractice(ownerId: $ownerId, mainMode: $mainMode, subPracticeModes: $subPracticeModes, practiceInput: $practiceInput){
                               id
                               name
                        }
                        }"""
 
-CREATE_WEB_API_PRACTICE_MUTATION = """mutation newWebAPIPractice($ownerId: ID, $modes: [PracticeModeInput], $practiceInput: WebAPIPracticeInput){
-                            newWebAPIPractice(ownerId: $ownerId, modes: $modes, practiceInput: $practiceInput){
+CREATE_WEB_API_PRACTICE_MUTATION = """mutation newWebAPIPractice($ownerId: ID, $mainMode: PracticeMode, $subPracticeModes: [PracticeModeInput], $practiceInput: WebAPIPracticeInput){
+                            newWebAPIPractice(ownerId: $ownerId, mainMode: $mainMode, subPracticeModes: $subPracticeModes, practiceInput: $practiceInput){
                               id
                               name
                        }
@@ -343,9 +351,6 @@ CHECK_ENFORCE_STATUS_QUERY_NAME = "getTask"
 CHECK_ENFORCE_STATUS_RETRIES = 6
 
 SLEEP_AFTER_CHECK_ENFORCE_STATUS = 10
-
-
-
 
 
 def clean_last_token_from_headers():
