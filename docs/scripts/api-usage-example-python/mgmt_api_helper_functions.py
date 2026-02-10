@@ -224,7 +224,7 @@ def create_session(response_type, description):
     retry_strategy = CallbackRetry(
         total=vars.REQUESTS_NUMBER_OF_RETRIES,
         status_forcelist=vars.REQUESTS_STATUS_CODES_RETRY,
-        method_whitelist=vars.REQUESTS_METHODS_LIST_RETRY,
+        allowed_methods=vars.REQUESTS_METHODS_LIST_RETRY,
         backoff_factor=vars.REQUESTS_EXP_SLEEP_RETRY,
         raise_on_status=False,
         callback=add_retry_response_and_status_code,
@@ -328,7 +328,7 @@ class InfiNextGraphQLClient:
         request_body = self.__request_body(
             query=query, variables=variables, operation_name=operation_name
         )
-
+        print("query : {0}, variables: {1}".format(query, variables))
         result = requests.post(
             self.endpoint,
             json=request_body,
@@ -346,7 +346,7 @@ def create_session(response_type, description):
     retry_strategy = CallbackRetry(
         total=vars.REQUESTS_NUMBER_OF_RETRIES,
         status_forcelist=vars.REQUESTS_STATUS_CODES_RETRY,
-        method_whitelist=vars.REQUESTS_METHODS_LIST_RETRY,
+        allowed_methods=vars.REQUESTS_METHODS_LIST_RETRY,
         backoff_factor=vars.REQUESTS_EXP_SLEEP_RETRY,
         raise_on_status=False,
         callback=add_retry_response_and_status_code,

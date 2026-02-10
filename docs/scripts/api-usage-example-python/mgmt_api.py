@@ -283,17 +283,21 @@ def delete_behavior(behavior_id):
     print("Deleting Behavior: ", behavior_id, res, "\n")
 
 
-def create_web_application_practice(modes, practice_input):
+def create_web_application_practice(main_mode, sub_practice_modes, practice_input):
     """
     Executes a "create web application practice" mutation with graphql-client
-    :param asset_id: The id of the asset to associate the practice with
+    :param main_mode: main practice mode (e.g., "Prevent")
+    :param sub_practice_modes: sub practices modes
+    :param practice_input: the practice input
     :return: The new practice id
     """
     practice_variables = {
-        "modes": modes,
+        "mainMode": main_mode,
+        "subPracticeModes": sub_practice_modes,
         "practiceInput": practice_input
     }
     practice_res = perform_infinity_request(query_or_mutation=CREATE_WEB_APPLICATION_PRACTICE_MUTATION,
+                                        version=1,
                                        variables=practice_variables,
                                        description="Creating Practice")
     practice_id = practice_res['data'][CREATE_WEB_APPLICATION_PRACTICE_MUTATION_NAME]['id']
@@ -301,18 +305,21 @@ def create_web_application_practice(modes, practice_input):
     return practice_id
 
 
-def create_web_api_practice(modes, practice_input):
+def create_web_api_practice(main_mode, sub_practice_modes, practice_input):
     """
     Executes a "create web api practice" mutation with graphql-client
-    :param modes: sub practices modes
+    :param main_mode: main practice mode (e.g., "Prevent")
+    :param sub_practice_modes: sub practices modes
     :param practice_input: the practice input
     :return: The new practice id
     """
     practice_variables = {
-        "modes": modes,
+        "mainMode": main_mode,
+        "subPracticeModes": sub_practice_modes,
         "practiceInput": practice_input
     }
     practice_res = perform_infinity_request(query_or_mutation=CREATE_WEB_API_PRACTICE_MUTATION,
+                                       version=1,
                                        variables=practice_variables,
                                        description="Creating Practice")
     practice_id = practice_res['data'][CREATE_WEB_API_PRACTICE_MUTATION_NAME]['id']

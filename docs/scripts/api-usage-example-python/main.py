@@ -7,7 +7,6 @@ from mgmt_api import cloudInfra_connect
 import traceback
 import sched
 import time
-import base64
 import mgmt_api
 scheduler = sched.scheduler(time.time, time.sleep)
 from mgmt_api_helper_functions import *
@@ -43,17 +42,11 @@ def main():
         })
         print("Creating Web API Asset and components\n")
 
-        modes = [
+        main_mode = "Prevent"
+        sub_practice_modes = [
             {
                 "mode": "AccordingToPractice",
                 "subPractice": "IPS"
-            },
-            {
-                "mode": "Prevent"
-            },
-            {
-                "mode": "AccordingToPractice",
-                "subPractice": "SchemaValidation"
             },
             {
                 "mode": "AccordingToPractice",
@@ -61,15 +54,9 @@ def main():
             }
         ]
         practice_name = "{} {}".format("ACME Web API Practice", generate_full_random_hex())
-        file = open("D:\git\\test-mgmt-versions-api\OpenAPISchema.yml", "r")
-        file_content = file.read()
-        message_bytes = file_content.encode('ascii')
-        base64_bytes = base64.b64encode(message_bytes)
-        header64 = "OpenAPISchema.yml;$$:$$;data:application/octet-stream;base64," + base64_bytes.decode('ascii')
-        web_api_practice_id = mgmt_api.create_web_api_practice(modes, {
+        web_api_practice_id = mgmt_api.create_web_api_practice(main_mode, sub_practice_modes, {
             "name": practice_name,
-            "visibility": "Shared",
-            "SchemaValidation": {"OasSchema": header64}
+            "visibility": "Shared"
         })
 
         web_api_practice_obj = {
@@ -98,8 +85,19 @@ def main():
 
         print("Creating Web Application Asset and components\n")
 
+        web_app_main_mode = "Prevent"
+        web_app_sub_practice_modes = [
+            {
+                "mode": "AccordingToPractice",
+                "subPractice": "IPS"
+            },
+            {
+                "mode": "AccordingToPractice",
+                "subPractice": "WebAttacks"
+            }
+        ]
         web_application_practice_name = "{} {}".format(PRACTICE_BASE_NAME, generate_full_random_hex())
-        web_application_practice_id = mgmt_api.create_web_application_practice(modes, {
+        web_application_practice_id = mgmt_api.create_web_application_practice(web_app_main_mode, web_app_sub_practice_modes, {
             "name": web_application_practice_name,
             "visibility": "Shared"
         })
